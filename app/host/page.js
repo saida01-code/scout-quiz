@@ -141,7 +141,7 @@ function Host({ game, onNew }) {
           {qr && <img className="qr" src={qr} alt={`رمز الدخول للعبة ${state.pin}`} />}
           <p className="url">{joinUrl.replace(/^https?:\/\//, "")}</p>
         </div>
-        <div className="card">
+        <div className="card names-card">
           <h3>اللاعبين ({state.playerCount || 0})</h3>
           <div className="names">
             {(state.names || []).map((n, i) => <span key={i} className="nm-chip">{n}</span>)}
@@ -228,7 +228,13 @@ function Host({ game, onNew }) {
       {bar}
       <h2 className="center-text title-l">الفائزين 🏆</h2>
       <Podium podium={state.podium} />
-      <Leaderboard top5={state.top5} title="الترتيب النهائي" />
+      {state.top5?.length > 3 && (
+        <ol className="rest">
+          {state.top5.slice(3).map((p, i) => (
+            <li key={i}><span className="rank">{i + 4}</span><span className="nm">{p.name}</span><b>{p.score}</b></li>
+          ))}
+        </ol>
+      )}
       <div className="host-actions">
         <button className="btn" onClick={() => { sfx.fanfare(); fireConfetti(); }}>كمان مرة 🎉</button>
         <button className="btn ghost" onClick={onNew}>لعبة جديدة</button>

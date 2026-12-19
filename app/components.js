@@ -133,7 +133,7 @@ export function RevealBars({ question, reveal }) {
     <div className="bars">
       {question.options.map((o, i) => (
         <div key={i} className={`bar ${i === reveal.correct ? "right" : "dim"}`}>
-          <div className="barfill" style={{ background: COLORS[i], height: `${24 + (reveal.counts[i] / max) * 110}px` }}>
+          <div className="barfill" style={{ background: COLORS[i], height: `calc(3vh + ${(reveal.counts[i] / max) * 13}vh)` }}>
             <span>{reveal.counts[i]}</span>
           </div>
           <div className="barlabel" style={{ background: COLORS[i] }}>
@@ -149,7 +149,7 @@ export function RevealBars({ question, reveal }) {
 
 export function Podium({ podium }) {
   const order = [1, 0, 2]; // التاني، الأول، التالت
-  const h = [150, 200, 110];
+  const h = ["17vh", "23vh", "12vh"];
   return (
     <div className="podium">
       {order.map((idx, k) =>
