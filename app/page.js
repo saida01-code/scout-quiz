@@ -42,7 +42,7 @@ export default function PlayerPage() {
 
   if (!session) {
     return (
-      <main className="screen center">
+      <main className="screen joinscreen">
         <div className="logo">
           <span className="logo-mark" aria-hidden="true">⚜</span>
           <h1>تحدّي الهيكلية</h1>

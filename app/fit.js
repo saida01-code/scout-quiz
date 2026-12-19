@@ -6,14 +6,20 @@ import { useEffect } from "react";
 export default function FitScreen() {
   useEffect(() => {
     let raf = 0;
+    let maxH = 0;
     const fit = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const el = document.querySelector("main.screen");
         if (!el) return;
-        const a = document.activeElement;
-        if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA")) return; // الكيبورد مفتوح
-        const H = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        maxH = Math.max(maxH, vh, window.innerHeight);
+        if (vh < maxH * 0.8) return; // الكيبورد مفتوح: ما منلمس شي
+        // الكيبورد سكّر: رجّع الصفحة لمحلها
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+        const H = vh;
         el.style.zoom = "1";
         el.style.height = H + "px";
         const need = el.scrollHeight;
@@ -35,7 +41,17 @@ export default function FitScreen() {
     mo.observe(document.body, { childList: true, subtree: true, characterData: true });
     window.addEventListener("resize", fit);
     window.visualViewport?.addEventListener("resize", fit);
-    document.addEventListener("focusout", () => setTimeout(fit, 300));
+    const later = () => {
+      setTimeout(fit, 100);
+      setTimeout(fit, 400);
+      setTimeout(fit, 800);
+    };
+    document.addEventListener("focusout", later);
+    window.visualViewport?.addEventListener("scroll", later);
+    window.addEventListener("orientationchange", () => {
+      maxH = 0;
+      later();
+    });
     document.fonts?.ready.then(fit);
     fit();
     return () => {

@@ -139,3 +139,4 @@ button { font-family: inherit; }
 .rest .nm { flex: 1; }
 .btn { min-height: 46px; }
 .btn.big { padding: 10px 20px; }
+.joinscreen { justify-content: flex-start; padding-top: 6vh; }
